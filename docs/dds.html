@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ДДС калкулатор: начисли или извади ДДС 20% и 9% | Сметни.бг</title>
+<meta name="description" content="Изчисли ДДС за секунди: цена без ДДС към цена с ДДС и обратно. Ставки 20%, 9% и 0% или своя ставка.">
+
+<meta property="og:title" content="ДДС калкулатор: начисли или извади ДДС 20% и 9% | Сметни.бг">
+<meta property="og:description" content="Изчисли ДДС за секунди: цена без ДДС към цена с ДДС и обратно. Ставки 20%, 9% и 0% или своя ставка.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6f5c'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>=</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./">Сметни<span>.бг</span></a>
+  <button class="menu-btn" aria-label="Меню" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <nav>
+    <a href="zaplata-bruto-neto.html">Заплата бруто/нето</a>
+    <a href="kredit.html">Кредит</a>
+    <a href="leva-evro.html">Лева ↔ евро</a>
+    <a href="dds.html" aria-current="page">ДДС</a>
+    <a href="rabotni-dni.html">Работни дни</a>
+    <a href="dni-mezhdu-dati.html">Дни между дати</a>
+  </nav>
+</header>
+<main>
+<h1>ДДС калкулатор</h1>
+<div class="calc">
+  <form class="card" id="f" autocomplete="off">
+    <div class="seg">
+      <label><input type="radio" name="mode" value="add" checked><span>Начисли ДДС</span></label>
+      <label><input type="radio" name="mode" value="extract"><span>Извади ДДС</span></label>
+    </div>
+    <label><span id="amountLabel">Сума без ДДС (€)</span><input name="amount" inputmode="decimal" value="100"></label>
+    <label>Ставка на ДДС
+      <select name="rate">
+        <option value="20">20%: стандартна</option>
+        <option value="9">9%: настаняване в хотели и др.</option>
+        <option value="0">0%</option>
+        <option value="custom">Друга…</option>
+      </select>
+    </label>
+    <label id="customWrap" hidden>Своя ставка (%)<input name="custom" inputmode="decimal" value=""></label>
+  </form>
+  <div class="card result" aria-live="polite">
+    <div class="label" id="resLabel">Сума с ДДС</div>
+    <div class="big" id="resBig">–</div>
+    <table><tbody id="rows"></tbody></table>
+  </div>
+</div>
+<section class="prose">
+  <h2>Как се изчислява ДДС?</h2>
+  <p><strong>Начисляване:</strong> цената без ДДС се умножава по 1,20 (при 20%). Пример: 100 € × 1,20 = 120 € с ДДС.</p>
+  <p><strong>Изваждане:</strong> цената с ДДС се дели на 1,20, за да получите сумата без ДДС. Самият данък е цената с ДДС × 20/120, т.е. 1/6 от сумата. Пример: 120 € ÷ 1,20 = 100 €, ДДС = 20 €.</p>
+  <p>Чест пропуск е да се смята „120 − 20%“. Така се получава 96, а не 100, което е грешно.</p>
+</section>
+
+</main>
+<footer class="foot">
+  <p>Сметни.бг: безплатни калкулатори на български. Резултатите са ориентировъчни и не са счетоводна или правна консултация.</p>
+  <nav><a href="zaplata-bruto-neto.html">Заплата бруто/нето</a> · <a href="kredit.html">Кредит</a> · <a href="leva-evro.html">Лева ↔ евро</a> · <a href="dds.html">ДДС</a> · <a href="rabotni-dni.html">Работни дни</a> · <a href="dni-mezhdu-dati.html">Дни между дати</a></nav>
+</footer>
+<script src="assets/common.js"></script>
+<script src="assets/dds.js"></script>
+</body>
+</html>

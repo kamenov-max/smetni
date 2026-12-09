@@ -1,0 +1,40 @@
+<!--{"title":"Кредитен калкулатор: месечна вноска и погасителен план | Сметни.бг","description":"Изчисли месечната вноска по кредит, общата лихва и погасителния план. За потребителски и ипотечни кредити, с анюитетни или намаляващи вноски.","h1":"Кредитен калкулатор","script":"kredit.js"}-->
+<div class="calc">
+  <form class="card" id="f" autocomplete="off">
+    <label>Сума на кредита (€)<input name="amount" inputmode="decimal" value="20000"></label>
+    <div class="row2">
+      <label>Годишна лихва (%)<input name="rate" inputmode="decimal" value="6,5"></label>
+      <label>Срок (месеци)<input name="months" inputmode="numeric" value="60"></label>
+    </div>
+    <label>Вид на вноските</label>
+    <div class="seg">
+      <label><input type="radio" name="type" value="annuity" checked><span>Равни вноски</span></label>
+      <label><input type="radio" name="type" value="linear"><span>Намаляващи вноски</span></label>
+    </div>
+    <details class="adv">
+      <summary>Такси</summary>
+      <div class="row2">
+        <label>Еднократна такса (%)<input name="feePct" inputmode="decimal" value="0"></label>
+        <label>Месечна такса (€)<input name="feeMonthly" inputmode="decimal" value="0"></label>
+      </div>
+    </details>
+  </form>
+  <div class="card result" aria-live="polite">
+    <div class="label" id="resLabel">Месечна вноска</div>
+    <div class="big" id="resBig">–</div>
+    <table><tbody id="summary"></tbody></table>
+  </div>
+</div>
+<h2>Погасителен план</h2>
+<div class="scroll">
+  <table>
+    <thead><tr><th>Месец</th><th class="n">Вноска</th><th class="n">Главница</th><th class="n">Лихва</th><th class="n">Остатък</th></tr></thead>
+    <tbody id="plan"></tbody>
+  </table>
+</div>
+<section class="prose">
+  <h2>Равни или намаляващи вноски?</h2>
+  <p><strong>Равни (анюитетни) вноски:</strong> всеки месец плащате една и съща сума. В началото по-голямата част е лихва, а към края главница. Така се изплащат повечето кредити в България.</p>
+  <p><strong>Намаляващи вноски:</strong> главницата се връща на равни части, а лихвата се смята върху остатъка, затова вноските намаляват с времето. Общо плащате по-малко лихва, но първите вноски са по-високи.</p>
+  <p class="muted">Изчислението е ориентировъчно. Реалната вноска зависи от условията на банката, застраховки и такси. Сравнявайте предложенията по ГПР (годишен процент на разходите).</p>
+</section>

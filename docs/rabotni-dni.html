@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Работни дни и официални празници в България 2026 и 2027 | Сметни.бг</title>
+<meta name="description" content="Колко работни дни и часове има всеки месец на 2026 и 2027 г. Всички официални празници и почивни дни в България.">
+
+<meta property="og:title" content="Работни дни и официални празници в България 2026 и 2027 | Сметни.бг">
+<meta property="og:description" content="Колко работни дни и часове има всеки месец на 2026 и 2027 г. Всички официални празници и почивни дни в България.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6f5c'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>=</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./">Сметни<span>.бг</span></a>
+  <button class="menu-btn" aria-label="Меню" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <nav>
+    <a href="zaplata-bruto-neto.html">Заплата бруто/нето</a>
+    <a href="kredit.html">Кредит</a>
+    <a href="leva-evro.html">Лева ↔ евро</a>
+    <a href="dds.html">ДДС</a>
+    <a href="rabotni-dni.html" aria-current="page">Работни дни</a>
+    <a href="dni-mezhdu-dati.html">Дни между дати</a>
+  </nav>
+</header>
+<main>
+<h1>Работни дни и празници</h1>
+<form class="card" id="f" autocomplete="off" style="max-width:420px">
+  <label>Година<select name="year" id="year"></select></label>
+</form>
+<h2 id="sumTitle"></h2>
+<p id="sumText" class="lead"></p>
+<div class="months" id="months"></div>
+<h2 id="holTitle">Официални празници</h2>
+<table><thead><tr><th>Дата</th><th>Ден</th><th>Празник</th></tr></thead><tbody id="hol"></tbody></table>
+<div class="note">Празниците и почивните дни са изчислени по Кодекса на труда (чл. 154). Министерският съвет понякога обявява допълнителни почивни дни („мостове“) и отработване в събота. Тях проверявайте в решенията на правителството.</div>
+<section class="prose">
+  <h2>Как се изчисляват работните дни?</h2>
+  <p>От всички дни в месеца се изваждат съботите, неделите и официалните празници. Когато празник (без Великден) се падне в събота или неделя, първият работен ден след него е почивен. Ако Коледните празници се падат в почивни дни, следващите един или два работни дни също са почивни.</p>
+  <p>Работните часове се изчисляват при 8-часов работен ден.</p>
+</section>
+
+</main>
+<footer class="foot">
+  <p>Сметни.бг: безплатни калкулатори на български. Резултатите са ориентировъчни и не са счетоводна или правна консултация.</p>
+  <nav><a href="zaplata-bruto-neto.html">Заплата бруто/нето</a> · <a href="kredit.html">Кредит</a> · <a href="leva-evro.html">Лева ↔ евро</a> · <a href="dds.html">ДДС</a> · <a href="rabotni-dni.html">Работни дни</a> · <a href="dni-mezhdu-dati.html">Дни между дати</a></nav>
+</footer>
+<script src="assets/common.js"></script>
+<script src="assets/rabotni-dni.js"></script>
+</body>
+</html>

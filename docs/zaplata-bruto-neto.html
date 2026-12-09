@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калкулатор заплата бруто нето 2026 и 2027 в евро | Сметни.бг</title>
+<meta name="description" content="Изчисли нетна заплата от брутна (и обратно) в евро: осигуровки, здравни вноски, данък 10% и разход за работодателя. Актуално за 2026 и 2027.">
+
+<meta property="og:title" content="Калкулатор заплата бруто нето 2026 и 2027 в евро | Сметни.бг">
+<meta property="og:description" content="Изчисли нетна заплата от брутна (и обратно) в евро: осигуровки, здравни вноски, данък 10% и разход за работодателя. Актуално за 2026 и 2027.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6f5c'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>=</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./">Сметни<span>.бг</span></a>
+  <button class="menu-btn" aria-label="Меню" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <nav>
+    <a href="zaplata-bruto-neto.html" aria-current="page">Заплата бруто/нето</a>
+    <a href="kredit.html">Кредит</a>
+    <a href="leva-evro.html">Лева ↔ евро</a>
+    <a href="dds.html">ДДС</a>
+    <a href="rabotni-dni.html">Работни дни</a>
+    <a href="dni-mezhdu-dati.html">Дни между дати</a>
+  </nav>
+</header>
+<main>
+<h1>Калкулатор за заплата: бруто ↔ нето</h1>
+<div class="calc">
+  <form class="card" id="f" autocomplete="off">
+    <div class="seg" role="radiogroup" aria-label="Посока">
+      <label><input type="radio" name="mode" value="gross" checked><span>От бруто към нето</span></label>
+      <label><input type="radio" name="mode" value="net"><span>От нето към бруто</span></label>
+    </div>
+    <label><span id="amountLabel">Брутна заплата (€)</span><input name="amount" inputmode="decimal" value="1500"></label>
+    <label>Година
+      <select name="year">
+        <option value="2026">2026</option>
+        <option value="2027">2027 (по проектобюджета)</option>
+      </select>
+    </label>
+    <details class="adv">
+      <summary>Параметри на изчислението</summary>
+      <div class="row2">
+        <label>Макс. осигурителен доход (€)<input name="maxIns" inputmode="decimal"></label>
+        <label>Данък общ доход (%)<input name="tax" inputmode="decimal"></label>
+        <label>Осигуровки, служител (%)<small>пенсии, ДЗПО, болнични, безработица</small><input name="empSoc" inputmode="decimal"></label>
+        <label>Здравна вноска, служител (%)<input name="empHealth" inputmode="decimal"></label>
+        <label>Осигуровки, работодател (%)<small>вкл. здравно, ГВРС и ТЗПБ</small><input name="erTotal" inputmode="decimal"></label>
+      </div>
+      <button type="button" class="btn ghost" id="reset">Стойности по подразбиране</button>
+    </details>
+  </form>
+  <div class="card result" aria-live="polite">
+    <div class="label" id="resLabel">Нетна заплата</div>
+    <div class="big" id="resBig">–</div>
+    <div class="muted" id="resSub"></div>
+    <table>
+      <tbody id="breakdown"></tbody>
+    </table>
+    <div class="note" id="warn" hidden></div>
+  </div>
+</div>
+<section class="prose">
+  <h2>Как се изчислява нетната заплата?</h2>
+  <p>От брутната заплата се удържат осигуровките на служителя (за фонд „Пенсии“, допълнително пенсионно осигуряване, общо заболяване и майчинство, безработица) и здравната вноска. Те се изчисляват върху осигурителния доход, който не може да надвишава максималния осигурителен доход. От остатъка се удържа 10% данък общ доход. Това, което остава, е нетната сума, която получавате по сметката си.</p>
+  <h2>Какво плаща работодателят?</h2>
+  <p>Освен брутната заплата, работодателят плаща и свои осигуровки, около 19% върху осигурителния доход (според риска от трудова злополука в дейността). Затова реалният разход за едно работно място е по-висок от брутната заплата.</p>
+  <h2>Използвани стойности</h2>
+  <p><strong>2026:</strong> максимален осигурителен доход 2&nbsp;300&nbsp;€ (от 1 август 2026), минимална работна заплата 620&nbsp;€, осигуровки за служителя 13,78%, данък 10%.<br>
+  <strong>2027:</strong> по проектобюджета: максимален осигурителен доход 2&nbsp;400&nbsp;€, минимална работна заплата 660&nbsp;€. Ставките на осигуровките все още се обсъждат. Ще ги обновим след приемането на бюджета. Можете да ги промените ръчно от „Параметри на изчислението“.</p>
+  <p class="muted">Изчислението е за служител на трудов договор, роден след 1959 г., работещ при III категория труд. Не включва данъчни облекчения (за деца, младо семейство и др.).</p>
+  <div class="faq">
+    <h2>Често задавани въпроси</h2>
+    <h3>Колко е нетната заплата при минимална работна заплата?</h3>
+    <p>При минимална заплата 620&nbsp;€ бруто (2026) нетната сума е около 481&nbsp;€. Въведете сумата горе за точно изчисление.</p>
+    <h3>Какво е максимален осигурителен доход?</h3>
+    <p>Това е горната граница, до която се плащат осигуровки. При заплата над тази граница осигуровките не растат, а се плаща само данъкът върху разликата.</p>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <p>Сметни.бг: безплатни калкулатори на български. Резултатите са ориентировъчни и не са счетоводна или правна консултация.</p>
+  <nav><a href="zaplata-bruto-neto.html">Заплата бруто/нето</a> · <a href="kredit.html">Кредит</a> · <a href="leva-evro.html">Лева ↔ евро</a> · <a href="dds.html">ДДС</a> · <a href="rabotni-dni.html">Работни дни</a> · <a href="dni-mezhdu-dati.html">Дни между дати</a></nav>
+</footer>
+<script src="assets/common.js"></script>
+<script src="assets/zaplata.js"></script>
+</body>
+</html>

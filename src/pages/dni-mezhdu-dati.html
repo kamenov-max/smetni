@@ -1,0 +1,34 @@
+<!--{"title":"Брой дни между две дати и работни дни | Сметни.бг","description":"Колко дни, седмици и работни дни има между две дати. Добави или извади дни от дата. С българските празници.","h1":"Дни между две дати","script":"dni.js"}-->
+<div class="calc">
+  <form class="card" id="f" autocomplete="off">
+    <div class="row2">
+      <label>От дата<input type="date" name="from"></label>
+      <label>До дата<input type="date" name="to"></label>
+    </div>
+    <label class="check"><input type="checkbox" name="incl" style="display:inline;width:auto;margin-right:6px">Включи и крайната дата</label>
+  </form>
+  <div class="card result" aria-live="polite">
+    <div class="label">Дни между датите</div>
+    <div class="big" id="resBig">–</div>
+    <table><tbody id="rows"></tbody></table>
+  </div>
+</div>
+<h2>Добави или извади дни</h2>
+<div class="calc">
+  <form class="card" id="g" autocomplete="off">
+    <label>Начална дата<input type="date" name="start"></label>
+    <div class="row2">
+      <label>Брой дни<input name="n" inputmode="numeric" value="30"><small>отрицателно число = назад</small></label>
+      <label>Вид дни<select name="kind"><option value="cal">календарни</option><option value="work">работни</option></select></label>
+    </div>
+  </form>
+  <div class="card result" aria-live="polite">
+    <div class="label">Крайна дата</div>
+    <div class="big" id="res2">–</div>
+    <div class="muted" id="res2sub"></div>
+  </div>
+</div>
+<section class="prose">
+  <h2>За какво се използва?</h2>
+  <p>За срокове по договори, предизвестия, гаранции, бременност, отпуск, колко дни остават до празник или събитие. Работните дни се изчисляват без съботи, недели и официалните празници в България.</p>
+</section>
