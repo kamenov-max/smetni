@@ -70,6 +70,8 @@ fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const f of fs.readdirSync(path.join(SRC, 'assets'))) {
   fs.copyFileSync(path.join(SRC, 'assets', f), path.join(OUT, 'assets', f));
 }
+// Files served as-is from the site root (e.g. search engine verification files).
+for (const f of fs.readdirSync(path.join(SRC, 'root'))) fs.copyFileSync(path.join(SRC, 'root', f), path.join(OUT, f));
 const slugs = [];
 for (const f of fs.readdirSync(path.join(SRC, 'pages')).filter((f) => f.endsWith('.html'))) {
   const raw = fs.readFileSync(path.join(SRC, 'pages', f), 'utf8');
