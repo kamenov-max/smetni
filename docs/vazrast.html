@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калкулатор за възраст: на колко години съм и колко дни до рождения ден | Сметни.бг</title>
+<meta name="description" content="Изчисли точната си възраст в години, месеци и дни, колко дни сте живели и колко остават до следващия рожден ден.">
+
+<meta property="og:title" content="Калкулатор за възраст: на колко години съм и колко дни до рождения ден | Сметни.бг">
+<meta property="og:description" content="Изчисли точната си възраст в години, месеци и дни, колко дни сте живели и колко остават до следващия рожден ден.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6f5c'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>=</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./">Сметни<span>.бг</span></a>
+  <button class="menu-btn" aria-label="Меню" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <nav>
+    <a href="zaplata-bruto-neto.html">Заплата бруто/нето</a>
+    <a href="kredit.html">Кредит</a>
+    <a href="procenti.html">Проценти</a>
+    <a href="leva-evro.html">Лева ↔ евро</a>
+    <a href="dds.html">ДДС</a>
+    <a href="./#vsichki" aria-current="page">Още ▾</a>
+  </nav>
+</header>
+<main>
+<h1>Калкулатор за възраст</h1>
+<div class="calc">
+  <form class="card" id="f" autocomplete="off">
+    <label>Дата на раждане<input type="date" name="born" value="1990-06-15"></label>
+    <label>Към дата<input type="date" name="at"><small>по подразбиране: днес</small></label>
+  </form>
+  <div class="card result" aria-live="polite">
+    <div class="label">Възраст</div>
+    <div class="big" id="resBig">–</div>
+    <div class="muted" id="resSub"></div>
+    <table><tbody id="rows"></tbody></table>
+  </div>
+</div>
+<section class="prose">
+  <h2>Как се смята възрастта?</h2>
+  <p>Възрастта в навършени години се увеличава на всеки рожден ден. Родените на 29 февруари в невисокосна година навършват години на 1 март (чл. 72 от Закона за задълженията и договорите).</p>
+</section>
+
+</main>
+<footer class="foot">
+  <p>Сметни.бг: безплатни калкулатори на български. Резултатите са ориентировъчни и не са счетоводна или правна консултация.</p>
+  <nav><a href="zaplata-bruto-neto.html">Заплата бруто/нето</a> · <a href="kredit.html">Кредит</a> · <a href="procenti.html">Проценти</a> · <a href="leva-evro.html">Лева ↔ евро</a> · <a href="dds.html">ДДС</a> · <a href="rabotni-dni.html">Работни дни</a> · <a href="spestyavania.html">Спестявания</a> · <a href="gorivo.html">Гориво</a> · <a href="imt.html">ИТМ (BMI)</a> · <a href="vazrast.html">Възраст</a> · <a href="dni-mezhdu-dati.html">Дни между дати</a> · <a href="sreden-uspeh.html">Среден успех</a></nav>
+</footer>
+<script src="assets/common.js"></script>
+<script src="assets/vazrast.js"></script>
+</body>
+</html>

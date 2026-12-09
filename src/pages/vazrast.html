@@ -1,0 +1,17 @@
+<!--{"title":"Калкулатор за възраст: на колко години съм и колко дни до рождения ден | Сметни.бг","description":"Изчисли точната си възраст в години, месеци и дни, колко дни сте живели и колко остават до следващия рожден ден.","h1":"Калкулатор за възраст","script":"vazrast.js"}-->
+<div class="calc">
+  <form class="card" id="f" autocomplete="off">
+    <label>Дата на раждане<input type="date" name="born" value="1990-06-15"></label>
+    <label>Към дата<input type="date" name="at"><small>по подразбиране: днес</small></label>
+  </form>
+  <div class="card result" aria-live="polite">
+    <div class="label">Възраст</div>
+    <div class="big" id="resBig">–</div>
+    <div class="muted" id="resSub"></div>
+    <table><tbody id="rows"></tbody></table>
+  </div>
+</div>
+<section class="prose">
+  <h2>Как се смята възрастта?</h2>
+  <p>Възрастта в навършени години се увеличава на всеки рожден ден. Родените на 29 февруари в невисокосна година навършват години на 1 март (чл. 72 от Закона за задълженията и договорите).</p>
+</section>

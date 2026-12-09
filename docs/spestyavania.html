@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калкулатор за спестявания и депозит: сложна лихва | Сметни.бг</title>
+<meta name="description" content="Колко пари ще натрупате с начална сума, месечни вноски и годишна лихва. Сложна лихва, данък 8% върху лихвите и разбивка по години.">
+
+<meta property="og:title" content="Калкулатор за спестявания и депозит: сложна лихва | Сметни.бг">
+<meta property="og:description" content="Колко пари ще натрупате с начална сума, месечни вноски и годишна лихва. Сложна лихва, данък 8% върху лихвите и разбивка по години.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6f5c'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>=</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./">Сметни<span>.бг</span></a>
+  <button class="menu-btn" aria-label="Меню" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <nav>
+    <a href="zaplata-bruto-neto.html">Заплата бруто/нето</a>
+    <a href="kredit.html">Кредит</a>
+    <a href="procenti.html">Проценти</a>
+    <a href="leva-evro.html">Лева ↔ евро</a>
+    <a href="dds.html">ДДС</a>
+    <a href="./#vsichki" aria-current="page">Още ▾</a>
+  </nav>
+</header>
+<main>
+<h1>Калкулатор за спестявания и депозит</h1>
+<div class="calc">
+  <form class="card" id="f" autocomplete="off">
+    <div class="row2">
+      <label>Начална сума (€)<input name="start" inputmode="decimal" value="1000"></label>
+      <label>Месечна вноска (€)<input name="monthly" inputmode="decimal" value="100"></label>
+    </div>
+    <div class="row2">
+      <label>Годишна лихва (%)<input name="rate" inputmode="decimal" value="3"></label>
+      <label>Период (години)<input name="years" inputmode="numeric" value="10"></label>
+    </div>
+    <label>Олихвяване
+      <select name="comp"><option value="12">месечно</option><option value="1">годишно</option></select>
+    </label>
+    <label class="check"><input type="checkbox" name="tax" checked style="display:inline;width:auto;margin-right:6px">Данък 8% върху лихвите (за депозити в банка)</label>
+  </form>
+  <div class="card result" aria-live="polite">
+    <div class="label">Натрупана сума</div>
+    <div class="big" id="resBig">–</div>
+    <table><tbody id="rows"></tbody></table>
+  </div>
+</div>
+<h2>По години</h2>
+<div class="scroll">
+  <table>
+    <thead><tr><th>Година</th><th class="n">Вноски общо</th><th class="n">Лихви общо</th><th class="n">Сума в края</th></tr></thead>
+    <tbody id="plan"></tbody>
+  </table>
+</div>
+<section class="prose">
+  <h2>Какво е сложна лихва?</h2>
+  <p>При сложната лихва лихвата се добавя към сумата и следващия път се начислява лихва и върху нея. Колкото по-дълъг е периодът, толкова по-голям е ефектът. Затова е добре спестяването да започне рано, дори с малки суми.</p>
+  <p class="muted">Лихвите по банкови депозити в България се облагат с 8% данък, който банката удържа. Изчислението не отчита инфлацията, такси и промени в лихвата.</p>
+</section>
+
+</main>
+<footer class="foot">
+  <p>Сметни.бг: безплатни калкулатори на български. Резултатите са ориентировъчни и не са счетоводна или правна консултация.</p>
+  <nav><a href="zaplata-bruto-neto.html">Заплата бруто/нето</a> · <a href="kredit.html">Кредит</a> · <a href="procenti.html">Проценти</a> · <a href="leva-evro.html">Лева ↔ евро</a> · <a href="dds.html">ДДС</a> · <a href="rabotni-dni.html">Работни дни</a> · <a href="spestyavania.html">Спестявания</a> · <a href="gorivo.html">Гориво</a> · <a href="imt.html">ИТМ (BMI)</a> · <a href="vazrast.html">Възраст</a> · <a href="dni-mezhdu-dati.html">Дни между дати</a> · <a href="sreden-uspeh.html">Среден успех</a></nav>
+</footer>
+<script src="assets/common.js"></script>
+<script src="assets/spestyavania.js"></script>
+</body>
+</html>

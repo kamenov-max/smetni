@@ -1,0 +1,40 @@
+<!--{"title":"Калкулатор за проценти: колко е X% от Y, промяна в %, отстъпка | Сметни.бг","description":"Изчисли проценти лесно: колко е 20% от 150, какъв процент е едно число от друго, с колко процента е поскъпване, цена след отстъпка и надценка.","h1":"Калкулатор за проценти","script":"procenti.js"}-->
+<div class="pct">
+  <form class="card" id="p1">
+    <h2>Колко е X% от Y?</h2>
+    <div class="line">Колко е <input name="a" inputmode="decimal" value="20" aria-label="Процент"> % от <input name="b" inputmode="decimal" value="150" aria-label="Число"> ?</div>
+    <div class="answer" aria-live="polite"></div>
+  </form>
+  <form class="card" id="p2">
+    <h2>Какъв процент е X от Y?</h2>
+    <div class="line"><input name="a" inputmode="decimal" value="30" aria-label="Част"> е какъв % от <input name="b" inputmode="decimal" value="120" aria-label="Цяло"> ?</div>
+    <div class="answer" aria-live="polite"></div>
+  </form>
+  <form class="card" id="p3">
+    <h2>Промяна в проценти</h2>
+    <div class="line">От <input name="a" inputmode="decimal" value="80" aria-label="Стара стойност"> на <input name="b" inputmode="decimal" value="100" aria-label="Нова стойност"></div>
+    <div class="answer" aria-live="polite"></div>
+  </form>
+  <form class="card" id="p4">
+    <h2>Цена след отстъпка</h2>
+    <div class="line">Цена <input name="a" inputmode="decimal" value="59,90" aria-label="Цена"> с отстъпка <input name="b" inputmode="decimal" value="30" aria-label="Отстъпка в проценти"> %</div>
+    <div class="answer" aria-live="polite"></div>
+  </form>
+  <form class="card" id="p5">
+    <h2>Добави процент (надценка)</h2>
+    <div class="line">Сума <input name="a" inputmode="decimal" value="250" aria-label="Сума"> плюс <input name="b" inputmode="decimal" value="15" aria-label="Процент"> %</div>
+    <div class="answer" aria-live="polite"></div>
+  </form>
+  <form class="card" id="p6">
+    <h2>Цена преди отстъпката</h2>
+    <div class="line">Платих <input name="a" inputmode="decimal" value="42" aria-label="Платена цена"> след отстъпка <input name="b" inputmode="decimal" value="30" aria-label="Отстъпка в проценти"> %</div>
+    <div class="answer" aria-live="polite"></div>
+  </form>
+</div>
+<section class="prose">
+  <h2>Как се смятат проценти?</h2>
+  <p><strong>X% от Y</strong> = Y × X ÷ 100. Например 20% от 150 = 150 × 20 ÷ 100 = 30.</p>
+  <p><strong>Какъв процент е X от Y</strong> = X ÷ Y × 100. Например 30 от 120 = 30 ÷ 120 × 100 = 25%.</p>
+  <p><strong>Промяна в проценти</strong> = (нова − стара) ÷ стара × 100. От 80 на 100 е увеличение с 25%, а от 100 на 80 е намаление с 20%. Затова поскъпване и поевтиняване с еднакъв процент не се компенсират.</p>
+  <p><strong>Цена след отстъпка</strong> = цена × (1 − отстъпка ÷ 100). При 30% отстъпка плащате 70% от цената.</p>
+</section>

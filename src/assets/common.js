@@ -110,3 +110,13 @@ const isWorkday = (d) => !isWeekend(d) && !isHoliday(d);
 const MONTHS = ['Януари', 'Февруари', 'Март', 'Април', 'Май', 'Юни', 'Юли', 'Август', 'Септември', 'Октомври', 'Ноември', 'Декември'];
 const WEEKDAYS = ['неделя', 'понеделник', 'вторник', 'сряда', 'четвъртък', 'петък', 'събота'];
 const fmtDate = (d) => `${d.getDate()} ${MONTHS[d.getMonth()].toLowerCase()} ${d.getFullYear()}`;
+
+// Recalculate a small form on every change (no URL state; for pages with several forms).
+function live(form, fn) {
+  form.addEventListener('input', fn);
+  form.addEventListener('change', fn);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  fn();
+}
+// Number without forced decimals: 12,5 / 12 / 0,333
+const num = (n, max = 2) => Number.isFinite(n) ? n.toLocaleString('bg-BG', { maximumFractionDigits: max }) : '–';

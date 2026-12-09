@@ -1,0 +1,32 @@
+<!--{"title":"Калкулатор за среден успех и оценки | Сметни.бг","description":"Изчисли средния си успех от оценките и какъв е той с думи: Отличен, Много добър, Добър. За срочна и годишна оценка, успех от диплома и кандидатстване.","h1":"Калкулатор за среден успех","script":"sreden-uspeh.js"}-->
+<div class="calc">
+  <form class="card" id="f" autocomplete="off">
+    <label>Оценки<small>разделени с интервал или запетая, например: 6 5 5,50 4 6</small><input name="grades" value="6 5 6 4 5"></label>
+    <div class="row grades-btns">
+      <span class="muted">Добави:</span>
+      <button type="button" class="btn ghost" data-g="2">2</button><button type="button" class="btn ghost" data-g="3">3</button><button type="button" class="btn ghost" data-g="4">4</button><button type="button" class="btn ghost" data-g="5">5</button><button type="button" class="btn ghost" data-g="6">6</button>
+      <button type="button" class="btn ghost" id="undo" aria-label="Изтрий последната">⌫</button>
+    </div>
+  </form>
+  <div class="card result" aria-live="polite">
+    <div class="label">Среден успех</div>
+    <div class="big" id="resBig">–</div>
+    <div class="cat" id="word"></div>
+    <table><tbody id="rows"></tbody></table>
+  </div>
+</div>
+<h2>Скала за оценяване</h2>
+<table>
+  <thead><tr><th>Среден успех</th><th>Оценка</th></tr></thead>
+  <tbody>
+    <tr><td>5,50 – 6,00</td><td>Отличен (6)</td></tr>
+    <tr><td>4,50 – 5,49</td><td>Много добър (5)</td></tr>
+    <tr><td>3,50 – 4,49</td><td>Добър (4)</td></tr>
+    <tr><td>3,00 – 3,49</td><td>Среден (3)</td></tr>
+    <tr><td>2,00 – 2,99</td><td>Слаб (2)</td></tr>
+  </tbody>
+</table>
+<section class="prose">
+  <h2>Как се изчислява средният успех?</h2>
+  <p>Сборът от всички оценки се дели на броя им и се закръгля до стотни. Например 6 + 5 + 6 + 4 + 5 = 26, 26 ÷ 5 = 5,20, т.е. Много добър.</p>
+</section>

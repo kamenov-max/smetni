@@ -1,0 +1,34 @@
+<!--{"title":"Калкулатор за спестявания и депозит: сложна лихва | Сметни.бг","description":"Колко пари ще натрупате с начална сума, месечни вноски и годишна лихва. Сложна лихва, данък 8% върху лихвите и разбивка по години.","h1":"Калкулатор за спестявания и депозит","script":"spestyavania.js"}-->
+<div class="calc">
+  <form class="card" id="f" autocomplete="off">
+    <div class="row2">
+      <label>Начална сума (€)<input name="start" inputmode="decimal" value="1000"></label>
+      <label>Месечна вноска (€)<input name="monthly" inputmode="decimal" value="100"></label>
+    </div>
+    <div class="row2">
+      <label>Годишна лихва (%)<input name="rate" inputmode="decimal" value="3"></label>
+      <label>Период (години)<input name="years" inputmode="numeric" value="10"></label>
+    </div>
+    <label>Олихвяване
+      <select name="comp"><option value="12">месечно</option><option value="1">годишно</option></select>
+    </label>
+    <label class="check"><input type="checkbox" name="tax" checked style="display:inline;width:auto;margin-right:6px">Данък 8% върху лихвите (за депозити в банка)</label>
+  </form>
+  <div class="card result" aria-live="polite">
+    <div class="label">Натрупана сума</div>
+    <div class="big" id="resBig">–</div>
+    <table><tbody id="rows"></tbody></table>
+  </div>
+</div>
+<h2>По години</h2>
+<div class="scroll">
+  <table>
+    <thead><tr><th>Година</th><th class="n">Вноски общо</th><th class="n">Лихви общо</th><th class="n">Сума в края</th></tr></thead>
+    <tbody id="plan"></tbody>
+  </table>
+</div>
+<section class="prose">
+  <h2>Какво е сложна лихва?</h2>
+  <p>При сложната лихва лихвата се добавя към сумата и следващия път се начислява лихва и върху нея. Колкото по-дълъг е периодът, толкова по-голям е ефектът. Затова е добре спестяването да започне рано, дори с малки суми.</p>
+  <p class="muted">Лихвите по банкови депозити в България се облагат с 8% данък, който банката удържа. Изчислението не отчита инфлацията, такси и промени в лихвата.</p>
+</section>

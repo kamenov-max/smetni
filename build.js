@@ -9,15 +9,23 @@ const OUT = path.join(__dirname, 'docs');
 const SITE_NAME = 'Сметни.бг';
 const SITE_URL = (process.env.SITE_URL || '').replace(/\/$/, '');
 
-// Navigation order; the slug is the file name in src/pages without .html.
-const NAV = [
-  ['zaplata-bruto-neto', 'Заплата бруто/нето'],
-  ['kredit', 'Кредит'],
-  ['leva-evro', 'Лева ↔ евро'],
-  ['dds', 'ДДС'],
-  ['rabotni-dni', 'Работни дни'],
-  ['dni-mezhdu-dati', 'Дни между дати'],
+// All calculators: [slug (file name in src/pages), short label, tile text on the home page, shown in the top menu].
+const CALCS = [
+  ['zaplata-bruto-neto', 'Заплата бруто/нето', 'Осигуровки, данък и разход за работодателя за 2026 и 2027.', true],
+  ['kredit', 'Кредит', 'Месечна вноска, обща лихва и погасителен план.', true],
+  ['procenti', 'Проценти', 'Колко е X% от Y, промяна в проценти, отстъпка и надценка.', true],
+  ['leva-evro', 'Лева ↔ евро', 'Превръщане по фиксирания курс 1,95583.', true],
+  ['dds', 'ДДС', 'Начисли или извади ДДС 20%, 9% или своя ставка.', true],
+  ['rabotni-dni', 'Работни дни', 'Работни дни и часове по месеци, всички официални празници.', false],
+  ['spestyavania', 'Спестявания', 'Колко ще натрупате с депозит и месечни вноски (сложна лихва).', false],
+  ['gorivo', 'Гориво', 'Цена на пътуване и разход на гориво на 100 км.', false],
+  ['imt', 'ИТМ (BMI)', 'Индекс на телесна маса и здравословно тегло за вашия ръст.', false],
+  ['vazrast', 'Възраст', 'Точна възраст в години, месеци и дни и дни до рождения ден.', false],
+  ['dni-mezhdu-dati', 'Дни между дати', 'Колко дни и работни дни има между две дати; добави дни към дата.', false],
+  ['sreden-uspeh', 'Среден успех', 'Средна оценка от оценките ви и успех с думи.', false],
 ];
+const NAV = CALCS.filter((c) => c[3]);
+const TILES = CALCS.map(([s, label, text]) => `<a class="tile" href="${s}.html"><strong>${label}</strong><span>${text}</span></a>`).join('\n  ');
 
 const layout = (meta, body, slug) => `<!DOCTYPE html>
 <html lang="bg">
@@ -40,6 +48,7 @@ ${SITE_URL ? `<link rel="canonical" href="${SITE_URL}/${slug === 'index' ? '' : 
   <button class="menu-btn" aria-label="Меню" onclick="document.body.classList.toggle('nav-open')">☰</button>
   <nav>
     ${NAV.map(([s, label]) => `<a href="${s}.html"${s === slug ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ')}
+    <a href="./#vsichki"${slug !== 'index' && !NAV.some((c) => c[0] === slug) ? ' aria-current="page"' : ''}>Още ▾</a>
   </nav>
 </header>
 <main>
@@ -48,7 +57,7 @@ ${body}
 </main>
 <footer class="foot">
   <p>${SITE_NAME}: безплатни калкулатори на български. Резултатите са ориентировъчни и не са счетоводна или правна консултация.</p>
-  <nav>${NAV.map(([s, label]) => `<a href="${s}.html">${label}</a>`).join(' · ')}</nav>
+  <nav>${CALCS.map(([s, label]) => `<a href="${s}.html">${label}</a>`).join(' · ')}</nav>
 </footer>
 <script src="assets/common.js"></script>
 ${meta.script ? `<script src="assets/${meta.script}"></script>` : ''}
@@ -68,7 +77,7 @@ for (const f of fs.readdirSync(path.join(SRC, 'pages')).filter((f) => f.endsWith
   if (!m) throw new Error(`${f}: missing metadata comment`);
   const meta = JSON.parse(m[1]);
   const slug = f.replace(/\.html$/, '');
-  fs.writeFileSync(path.join(OUT, f), layout(meta, raw.slice(m[0].length), slug));
+  fs.writeFileSync(path.join(OUT, f), layout(meta, raw.slice(m[0].length).replace('{{TILES}}', TILES), slug));
   slugs.push(slug);
 }
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');

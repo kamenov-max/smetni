@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калкулатор за проценти: колко е X% от Y, промяна в %, отстъпка | Сметни.бг</title>
+<meta name="description" content="Изчисли проценти лесно: колко е 20% от 150, какъв процент е едно число от друго, с колко процента е поскъпване, цена след отстъпка и надценка.">
+
+<meta property="og:title" content="Калкулатор за проценти: колко е X% от Y, промяна в %, отстъпка | Сметни.бг">
+<meta property="og:description" content="Изчисли проценти лесно: колко е 20% от 150, какъв процент е едно число от друго, с колко процента е поскъпване, цена след отстъпка и надценка.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6f5c'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>=</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./">Сметни<span>.бг</span></a>
+  <button class="menu-btn" aria-label="Меню" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <nav>
+    <a href="zaplata-bruto-neto.html">Заплата бруто/нето</a>
+    <a href="kredit.html">Кредит</a>
+    <a href="procenti.html" aria-current="page">Проценти</a>
+    <a href="leva-evro.html">Лева ↔ евро</a>
+    <a href="dds.html">ДДС</a>
+    <a href="./#vsichki">Още ▾</a>
+  </nav>
+</header>
+<main>
+<h1>Калкулатор за проценти</h1>
+<div class="pct">
+  <form class="card" id="p1">
+    <h2>Колко е X% от Y?</h2>
+    <div class="line">Колко е <input name="a" inputmode="decimal" value="20" aria-label="Процент"> % от <input name="b" inputmode="decimal" value="150" aria-label="Число"> ?</div>
+    <div class="answer" aria-live="polite"></div>
+  </form>
+  <form class="card" id="p2">
+    <h2>Какъв процент е X от Y?</h2>
+    <div class="line"><input name="a" inputmode="decimal" value="30" aria-label="Част"> е какъв % от <input name="b" inputmode="decimal" value="120" aria-label="Цяло"> ?</div>
+    <div class="answer" aria-live="polite"></div>
+  </form>
+  <form class="card" id="p3">
+    <h2>Промяна в проценти</h2>
+    <div class="line">От <input name="a" inputmode="decimal" value="80" aria-label="Стара стойност"> на <input name="b" inputmode="decimal" value="100" aria-label="Нова стойност"></div>
+    <div class="answer" aria-live="polite"></div>
+  </form>
+  <form class="card" id="p4">
+    <h2>Цена след отстъпка</h2>
+    <div class="line">Цена <input name="a" inputmode="decimal" value="59,90" aria-label="Цена"> с отстъпка <input name="b" inputmode="decimal" value="30" aria-label="Отстъпка в проценти"> %</div>
+    <div class="answer" aria-live="polite"></div>
+  </form>
+  <form class="card" id="p5">
+    <h2>Добави процент (надценка)</h2>
+    <div class="line">Сума <input name="a" inputmode="decimal" value="250" aria-label="Сума"> плюс <input name="b" inputmode="decimal" value="15" aria-label="Процент"> %</div>
+    <div class="answer" aria-live="polite"></div>
+  </form>
+  <form class="card" id="p6">
+    <h2>Цена преди отстъпката</h2>
+    <div class="line">Платих <input name="a" inputmode="decimal" value="42" aria-label="Платена цена"> след отстъпка <input name="b" inputmode="decimal" value="30" aria-label="Отстъпка в проценти"> %</div>
+    <div class="answer" aria-live="polite"></div>
+  </form>
+</div>
+<section class="prose">
+  <h2>Как се смятат проценти?</h2>
+  <p><strong>X% от Y</strong> = Y × X ÷ 100. Например 20% от 150 = 150 × 20 ÷ 100 = 30.</p>
+  <p><strong>Какъв процент е X от Y</strong> = X ÷ Y × 100. Например 30 от 120 = 30 ÷ 120 × 100 = 25%.</p>
+  <p><strong>Промяна в проценти</strong> = (нова − стара) ÷ стара × 100. От 80 на 100 е увеличение с 25%, а от 100 на 80 е намаление с 20%. Затова поскъпване и поевтиняване с еднакъв процент не се компенсират.</p>
+  <p><strong>Цена след отстъпка</strong> = цена × (1 − отстъпка ÷ 100). При 30% отстъпка плащате 70% от цената.</p>
+</section>
+
+</main>
+<footer class="foot">
+  <p>Сметни.бг: безплатни калкулатори на български. Резултатите са ориентировъчни и не са счетоводна или правна консултация.</p>
+  <nav><a href="zaplata-bruto-neto.html">Заплата бруто/нето</a> · <a href="kredit.html">Кредит</a> · <a href="procenti.html">Проценти</a> · <a href="leva-evro.html">Лева ↔ евро</a> · <a href="dds.html">ДДС</a> · <a href="rabotni-dni.html">Работни дни</a> · <a href="spestyavania.html">Спестявания</a> · <a href="gorivo.html">Гориво</a> · <a href="imt.html">ИТМ (BMI)</a> · <a href="vazrast.html">Възраст</a> · <a href="dni-mezhdu-dati.html">Дни между дати</a> · <a href="sreden-uspeh.html">Среден успех</a></nav>
+</footer>
+<script src="assets/common.js"></script>
+<script src="assets/procenti.js"></script>
+</body>
+</html>

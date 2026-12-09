@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИТМ калкулатор (BMI): индекс на телесна маса и здравословно тегло | Сметни.бг</title>
+<meta name="description" content="Изчисли индекса на телесна маса (ИТМ, BMI) по тегло и ръст и разбери какво е здравословното тегло за вашия ръст според СЗО.">
+
+<meta property="og:title" content="ИТМ калкулатор (BMI): индекс на телесна маса и здравословно тегло | Сметни.бг">
+<meta property="og:description" content="Изчисли индекса на телесна маса (ИТМ, BMI) по тегло и ръст и разбери какво е здравословното тегло за вашия ръст според СЗО.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6f5c'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>=</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./">Сметни<span>.бг</span></a>
+  <button class="menu-btn" aria-label="Меню" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <nav>
+    <a href="zaplata-bruto-neto.html">Заплата бруто/нето</a>
+    <a href="kredit.html">Кредит</a>
+    <a href="procenti.html">Проценти</a>
+    <a href="leva-evro.html">Лева ↔ евро</a>
+    <a href="dds.html">ДДС</a>
+    <a href="./#vsichki" aria-current="page">Още ▾</a>
+  </nav>
+</header>
+<main>
+<h1>Калкулатор за индекс на телесна маса (ИТМ / BMI)</h1>
+<div class="calc">
+  <form class="card" id="f" autocomplete="off">
+    <div class="row2">
+      <label>Тегло (кг)<input name="w" inputmode="decimal" value="75"></label>
+      <label>Ръст (см)<input name="h" inputmode="decimal" value="175"></label>
+    </div>
+    <p class="muted">ИТМ е за възрастни (над 18 години). За деца и тийнейджъри се използват растежни таблици по възраст и пол.</p>
+  </form>
+  <div class="card result" aria-live="polite">
+    <div class="label">Вашият ИТМ</div>
+    <div class="big" id="resBig">–</div>
+    <div id="cat" class="cat"></div>
+    <div class="bmi-bar" aria-hidden="true"><span id="marker"></span></div>
+    <p id="ideal" class="muted"></p>
+  </div>
+</div>
+<h2>Категории според Световната здравна организация</h2>
+<table>
+  <thead><tr><th>ИТМ</th><th>Категория</th></tr></thead>
+  <tbody>
+    <tr><td>под 18,5</td><td>Поднормено тегло</td></tr>
+    <tr><td>18,5 – 24,9</td><td>Нормално тегло</td></tr>
+    <tr><td>25 – 29,9</td><td>Наднормено тегло</td></tr>
+    <tr><td>30 – 34,9</td><td>Затлъстяване I степен</td></tr>
+    <tr><td>35 – 39,9</td><td>Затлъстяване II степен</td></tr>
+    <tr><td>40 и повече</td><td>Затлъстяване III степен</td></tr>
+  </tbody>
+</table>
+<section class="prose">
+  <h2>Как се изчислява ИТМ?</h2>
+  <p>ИТМ = тегло (кг) ÷ ръст² (м). Например при 75 кг и 1,75 м: 75 ÷ (1,75 × 1,75) = 24,5.</p>
+  <p class="muted">ИТМ е ориентировъчен показател. Не отчита мускулна маса, възраст и разпределението на мазнините. За оценка на здравето се консултирайте с лекар.</p>
+</section>
+
+</main>
+<footer class="foot">
+  <p>Сметни.бг: безплатни калкулатори на български. Резултатите са ориентировъчни и не са счетоводна или правна консултация.</p>
+  <nav><a href="zaplata-bruto-neto.html">Заплата бруто/нето</a> · <a href="kredit.html">Кредит</a> · <a href="procenti.html">Проценти</a> · <a href="leva-evro.html">Лева ↔ евро</a> · <a href="dds.html">ДДС</a> · <a href="rabotni-dni.html">Работни дни</a> · <a href="spestyavania.html">Спестявания</a> · <a href="gorivo.html">Гориво</a> · <a href="imt.html">ИТМ (BMI)</a> · <a href="vazrast.html">Възраст</a> · <a href="dni-mezhdu-dati.html">Дни между дати</a> · <a href="sreden-uspeh.html">Среден успех</a></nav>
+</footer>
+<script src="assets/common.js"></script>
+<script src="assets/imt.js"></script>
+</body>
+</html>

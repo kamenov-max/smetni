@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калкулатор за гориво: цена на пътуване и разход на 100 км | Сметни.бг</title>
+<meta name="description" content="Колко ще струва пътуването с кола: изчисли разхода за гориво по километри, разход на 100 км и цена на литър, и сумата на човек. Изчисли и реалния разход на колата.">
+
+<meta property="og:title" content="Калкулатор за гориво: цена на пътуване и разход на 100 км | Сметни.бг">
+<meta property="og:description" content="Колко ще струва пътуването с кола: изчисли разхода за гориво по километри, разход на 100 км и цена на литър, и сумата на човек. Изчисли и реалния разход на колата.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6f5c'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>=</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./">Сметни<span>.бг</span></a>
+  <button class="menu-btn" aria-label="Меню" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <nav>
+    <a href="zaplata-bruto-neto.html">Заплата бруто/нето</a>
+    <a href="kredit.html">Кредит</a>
+    <a href="procenti.html">Проценти</a>
+    <a href="leva-evro.html">Лева ↔ евро</a>
+    <a href="dds.html">ДДС</a>
+    <a href="./#vsichki" aria-current="page">Още ▾</a>
+  </nav>
+</header>
+<main>
+<h1>Калкулатор за гориво и цена на пътуване</h1>
+<div class="calc">
+  <form class="card" id="f" autocomplete="off">
+    <label>Разстояние (км)<input name="km" inputmode="decimal" value="450"><small>София – Варна е около 440 км, София – Бургас около 380 км</small></label>
+    <div class="row2">
+      <label>Разход (л/100 км)<input name="cons" inputmode="decimal" value="6,5"></label>
+      <label>Цена на литър (€)<input name="price" inputmode="decimal" value="1,45"></label>
+    </div>
+    <div class="row2">
+      <label>Пътници<input name="people" inputmode="numeric" value="1"></label>
+      <label>Отиване и връщане<select name="round"><option value="0">Не</option><option value="1">Да (×2)</option></select></label>
+    </div>
+  </form>
+  <div class="card result" aria-live="polite">
+    <div class="label">Цена на пътуването</div>
+    <div class="big" id="resBig">–</div>
+    <table><tbody id="rows"></tbody></table>
+  </div>
+</div>
+<h2>Какъв е реалният разход на колата?</h2>
+<div class="calc">
+  <form class="card" id="g" autocomplete="off">
+    <p class="muted">Заредете до пълно, нулирайте километража и при следващото пълно зареждане въведете:</p>
+    <div class="row2">
+      <label>Изминати км<input name="km" inputmode="decimal" value="620"></label>
+      <label>Заредени литри<input name="l" inputmode="decimal" value="41,5"></label>
+    </div>
+  </form>
+  <div class="card result" aria-live="polite">
+    <div class="label">Среден разход</div>
+    <div class="big" id="res2">–</div>
+    <div class="muted" id="res2sub"></div>
+  </div>
+</div>
+<section class="prose">
+  <h2>Как се изчислява?</h2>
+  <p>Литри = км × разход ÷ 100. Цена = литри × цена на литър. Например 450 км при 6,5 л/100 км = 29,25 л; при 1,45 €/л пътуването струва 42,41 €.</p>
+</section>
+
+</main>
+<footer class="foot">
+  <p>Сметни.бг: безплатни калкулатори на български. Резултатите са ориентировъчни и не са счетоводна или правна консултация.</p>
+  <nav><a href="zaplata-bruto-neto.html">Заплата бруто/нето</a> · <a href="kredit.html">Кредит</a> · <a href="procenti.html">Проценти</a> · <a href="leva-evro.html">Лева ↔ евро</a> · <a href="dds.html">ДДС</a> · <a href="rabotni-dni.html">Работни дни</a> · <a href="spestyavania.html">Спестявания</a> · <a href="gorivo.html">Гориво</a> · <a href="imt.html">ИТМ (BMI)</a> · <a href="vazrast.html">Възраст</a> · <a href="dni-mezhdu-dati.html">Дни между дати</a> · <a href="sreden-uspeh.html">Среден успех</a></nav>
+</footer>
+<script src="assets/common.js"></script>
+<script src="assets/gorivo.js"></script>
+</body>
+</html>
